@@ -10,14 +10,6 @@ configuración. `<leader>` es la tecla líder configurada.
 
 Definido en `lua/plugins/gitconfig.lua`.
 
-### Atajos globales
-
-| Modo | Atajo        | Acción                                                |
-| ---- | ------------ | ----------------------------------------------------- |
-| n    | `<leader>gd` | Abrir Diffview (cambios del working tree vs. índice)  |
-| n    | `<leader>gh` | Historial del archivo actual (`DiffviewFileHistory %`) |
-| n    | `<leader>gH` | Historial de la rama (`DiffviewFileHistory`)          |
-
 ### Comandos
 
 | Comando                  | Descripción                                  |
