@@ -27,6 +27,7 @@ save and leaving Insert mode when their tools are available.
 | `[D` / `]D` | Neovim default (0.11+) | First / last diagnostic in the current buffer. |
 | `<C-w>d` / `<C-w><C-d>` | Neovim default | Show diagnostics in a floating window. |
 | `<leader>dd` | Custom, on LSP attach | Show diagnostics in a floating window. |
+| `<leader>yd` | Custom | Copy the diagnostic(s) under the cursor (or on the line) to the clipboard as `file:line:col [SEVERITY] message (source: code)`. |
 
 Commands without a custom shortcut:
 

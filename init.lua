@@ -54,6 +54,12 @@ vim.keymap.set(
   clipboard.copy_current_file_path,
   { desc = "Yank current file path" }
 )
+vim.keymap.set(
+  "n",
+  "<leader>yd",
+  clipboard.copy_diagnostics,
+  { desc = "Yank diagnostic(s) on current line" }
+)
 
 -- Code utilities
 vim.keymap.set(
