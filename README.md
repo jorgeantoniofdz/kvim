@@ -10,6 +10,39 @@ A starting point for Neovim that is:
 
 **NOT** a Neovim distribution, but instead a starting point for your configuration.
 
+## Agentes de IA
+
+Chat con agentes de IA (Claude Code, Codex, OpenCode, Pi…) desde Neovim con
+[sidekick.nvim](https://github.com/folke/sidekick.nvim). Abre el CLI real del
+agente en un split de terminal y le envía como contexto la selección, el
+archivo o los diagnósticos. Configuración en `lua/plugins/ai.lua`; referencia
+completa en [`doc/ai-agents.md`](doc/ai-agents.md).
+
+- **Rendimiento:** el plugin no se carga al arrancar, solo al usar un atajo o
+  `:Sidekick`.
+- **Agentes:** cualquier CLI soportado que esté instalado aparece en el
+  selector (`<leader>as`). claude, codex, opencode y pi ya vienen definidos;
+  otro se agrega con `cli.tools.<nombre> = { cmd = { "<binario>" } }`.
+- **Sesiones:** viven dentro de Neovim (sin tmux/zellij). Dentro de herdr
+  sobreviven al desconectarse; al cerrar Neovim se cierra el agente.
+
+| Modo | Atajo                       | Acción                                             |
+| ---- | --------------------------- | -------------------------------------------------- |
+| n    | `<leader>as`                | Elegir agente                                      |
+| n    | `<leader>aa`                | Mostrar/ocultar el último agente                   |
+| n    | `<leader>ac` / `<leader>ax` | Mostrar/ocultar Claude / Codex                     |
+| n, x | `<leader>ap`                | Elegir prompt: fix, explain, review, tests…        |
+| n, x | `<leader>at`                | Enviar `{this}` (cursor o rango visual)            |
+| x    | `<leader>av`                | Enviar el texto seleccionado                       |
+| n    | `<leader>af`                | Enviar el archivo actual                           |
+| n    | `<leader>ad`                | Cerrar la sesión del agente                        |
+
+Ejemplo: seleccionar un bloque en visual → `<leader>ap` → `fix`. Para preguntas
+sobre todo el repositorio, abrir el agente con `<leader>aa` y preguntar.
+
+> `:checkhealth sidekick` reporta errores de "Copilot LSP" y "tmux": son
+> funciones desactivadas a propósito y se pueden ignorar.
+
 ## Installation
 
 ### Install Neovim

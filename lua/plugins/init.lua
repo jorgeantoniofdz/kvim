@@ -29,6 +29,7 @@ require("lazy").setup({
   { import = "plugins.testing" },
   { import = "plugins.debug" },
   { import = "plugins.diagnostics-focus" },
+  { import = "plugins.ai" },
 }, {
   defaults = { lazy = true },
   change_detection = { notify = false },

@@ -17,6 +17,12 @@ return {
       icons = { mappings = true, keys = {} },
       spec = {
         {
+          "<leader>a",
+          group = "[A]I",
+          mode = { "n", "x" },
+          icon = { icon = "󰚩", color = "purple" },
+        },
+        {
           "<leader>c",
           group = "[C]ustom",
           icon = { icon = "", color = "yellow" },
