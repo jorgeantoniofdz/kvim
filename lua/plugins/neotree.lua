@@ -100,7 +100,8 @@ return {
           enabled = true,
           leave_dirs_open = false,
         },
-        group_empty_dirs = true,
+        -- true + nui.nvim >= 3d425a7 orphans children of loaded dirs (expand shows nothing)
+        group_empty_dirs = false,
         use_libuv_file_watcher = true,
       },
       git_status = {
