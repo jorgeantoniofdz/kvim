@@ -43,6 +43,49 @@ sobre todo el repositorio, abrir el agente con `<leader>aa` y preguntar.
 > `:checkhealth sidekick` reporta errores de "Copilot LSP" y "tmux": son
 > funciones desactivadas a propósito y se pueden ignorar.
 
+## Harpoon: comentarios por archivo
+
+El menú de [Harpoon](https://github.com/ThePrimeagen/harpoon/tree/harpoon2)
+permite anotar cada archivo con un comentario a la derecha del path, separado
+por un espacio y `#`. El comentario se guarda entre sesiones y no afecta a la
+navegación: `<CR>`, `J`, `K`, `<C-t>` y `<leader>1..9` siguen abriendo el
+archivo en la posición guardada. Configuración en `lua/plugins/navigation.lua`.
+
+| Modo | Atajo          | Acción                                   |
+| ---- | -------------- | ---------------------------------------- |
+| n    | `<leader>+`    | Agregar el archivo actual                |
+| n    | `<leader>=`    | Abrir/cerrar el menú (guarda al cerrar)  |
+| n    | `<leader>1..9` | Ir al archivo N                          |
+
+Para anotar un archivo: abrir el menú con `<leader>=`, escribir el comentario
+al final de la línea y cerrar con `q` o `<Esc>`. Así queda el menú:
+
+```text
+src/Amco/Business/User/WallGarden/WG.php  # validación de IP del cliente
+src/Amco/Controller/LoginController.php  # bug #482: sesión duplicada
+config/routes.yaml
+```
+
+Cómo se interpreta cada línea:
+
+| Línea escrita                     | Archivo           | Comentario        |
+| --------------------------------- | ----------------- | ----------------- |
+| `src/WG.php  # revisar IP`        | `src/WG.php`      | `revisar IP`      |
+| `src/WG.php #fix #123`            | `src/WG.php`      | `fix #123`        |
+| `src/WG.php  #`                   | `src/WG.php`      | _(ninguno)_       |
+| `docs/a#b.md`                     | `docs/a#b.md`     | _(ninguno)_       |
+| `# nota suelta`                   | _(se descarta)_   | —                 |
+
+- **Separador:** solo cuenta un `#` con un espacio delante, así que paths como
+  `a#b.md` siguen funcionando. Si el texto no aparece en el color de
+  comentario, Harpoon lo está leyendo como parte del path.
+- **Editar o borrar:** cambiar el comentario conserva la posición guardada en
+  el archivo. Borrar el texto desde `#` elimina el comentario.
+- **Color:** usa el grupo `HarpoonComment`, enlazado a `Comment`. Para
+  cambiarlo: `vim.api.nvim_set_hl(0, "HarpoonComment", { fg = "#928374", italic = true })`.
+- **Limitaciones:** un path que contenga literalmente ` #` se cortaría ahí, y
+  una línea con solo un comentario se descarta al guardar.
+
 ## Installation
 
 ### Install Neovim

@@ -236,15 +236,69 @@ return {
     branch = "harpoon2",
     config = function()
       local harpoon = require("harpoon")
+
+      -- Separa "path  # comentario" (requiere espacio antes de "#")
+      local function parse_line(line)
+        local path, comment = line:match("^(.-)%s+#%s*(.*)$")
+        path = vim.trim(path or line)
+        comment = comment and vim.trim(comment) or nil
+        if comment == "" then
+          comment = nil
+        end
+        return path, comment
+      end
+
       harpoon:setup({
         settings = {
           save_on_toggle = true,
           sync_on_ui_close = true,
         },
+        default = {
+          display = function(item)
+            local comment = item.context and item.context.comment
+            if type(comment) == "string" and comment ~= "" then
+              return item.value .. "  # " .. comment
+            end
+            return item.value
+          end,
+          create_list_item = function(config, line)
+            if line == nil then
+              local defaults = require("harpoon.config").get_default_config()
+              return defaults.default.create_list_item(config)
+            end
+
+            local path, comment = parse_line(line)
+            -- Línea vacía o solo comentario: se descarta (hueco en la lista)
+            if path == "" or path:sub(1, 1) == "#" then
+              return nil
+            end
+
+            -- Conserva la posición si el item ya existía
+            local list = harpoon.ui.active_list
+            local existing = list and list:get_by_value(path)
+            local ctx = existing and vim.deepcopy(existing.context)
+              or { row = 1, col = 0 }
+            ctx.comment = comment
+            return { value = path, context = ctx }
+          end,
+        },
       })
 
       harpoon:extend({
         UI_CREATE = function(cx)
+          vim.api.nvim_set_hl(
+            0,
+            "HarpoonComment",
+            { link = "Comment", default = true }
+          )
+          vim.fn.matchadd(
+            "HarpoonComment",
+            [[\s#.*$]],
+            10,
+            -1,
+            { window = cx.win_id }
+          )
+
           vim.keymap.set("n", "J", function()
             harpoon.ui:select_menu_item({ vsplit = true })
           end, { buffer = cx.bufnr })
