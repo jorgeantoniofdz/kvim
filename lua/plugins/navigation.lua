@@ -169,6 +169,18 @@ return {
         ["~"] = { "actions.cd", opts = { scope = "tab" }, mode = "n" },
         ["S"] = { "actions.change_sort", mode = "n" },
         ["gx"] = "actions.open_external",
+        ["gX"] = {
+          desc = "Reveal in Windows File Explorer",
+          mode = "n",
+          callback = function()
+            local oil = require("oil")
+            local entry = oil.get_cursor_entry()
+            local dir = oil.get_current_dir()
+            if entry and dir then
+              require("config.utils.explorer").reveal(dir .. entry.name)
+            end
+          end,
+        },
         ["H"] = { "actions.toggle_hidden", mode = "n" },
         ["g\\"] = { "actions.toggle_trash", mode = "n" },
         ["gd"] = {

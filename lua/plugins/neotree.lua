@@ -61,6 +61,7 @@ return {
         width = 35,
         mapping_options = { noremap = true, nowait = true },
         mappings = {
+          ["gX"] = "reveal_in_explorer",
           ["<cr>"] = "open",
           ["l"]    = "open",
           ["h"]    = "close_node",
@@ -89,6 +90,14 @@ return {
           ["F"]    = "none",
           ["t"]    = "none",
         },
+      },
+      commands = {
+        reveal_in_explorer = function(state)
+          local node = state.tree:get_node()
+          if node and (node.type == "file" or node.type == "directory") then
+            require("config.utils.explorer").reveal(node.path)
+          end
+        end,
       },
       filesystem = {
         filtered_items = {
